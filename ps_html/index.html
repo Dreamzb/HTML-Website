@@ -1,44 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Index</title>
-	<link rel="stylesheet" href="main.css" type="text/css" media="screen">
-<meta charset="utf-8">
-<style type="text/css">
-a:link {
-	text-decoration: none;
-}
-a:visited {
-	text-decoration: none;
-}
-a:hover {
-	text-decoration: none;
-}
-a:active {
-	text-decoration: none;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instruction Manual Builder</title>
+  <link rel="stylesheet" href="main.css">
 </head>
 <body>
+  <div class="page">
+    <header class="top-bar">
+      <div class="brand"><span></span> ManualWorks</div>
+      <div class="subtitle">Standardize manuals with image + text pairs, ready for fast revisions.</div>
+      <div class="badge">Live builder • versioned output</div>
+    </header>
 
-<div id = "main">
-<header>
-		<h1>Visual Desigin for Intercative Media</h1>
-	</header>
-<div id="content">
-<div id ="ref">
-  <h3>Course Name:COMP224-14A(HAM)</h3>
-  <h3> Name: Zibo Wang </h3>
-  <h3>ID Number: 1146525  </h3>
-  <h3>User: ZW95  </h3>
-  <h3>Year/Campus: 2014 Hamilton</h3>
-  <h3><a href="home.html">Go to Home page</a></h3>
-  <br>
-</div>
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Manual blueprint</h2>
+          <div class="status-dot" aria-hidden="true"></div>
         </div>
-<footer>
-<div id ="last">
-<p align="center">Copyright at 2014,  Made by ZiboWang.</p>
-</div>	
-</footer>
-</body></html>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="manualTitle">Manual title</label>
+            <input id="manualTitle" type="text" placeholder="e.g. Model X Assembly Guide" value="Laser Cutter Preventive Maintenance">
+            <p class="helper">Set a concise, reuse-friendly name.</p>
+          </div>
+          <div class="form-field">
+            <label for="machine">Machine / asset</label>
+            <input id="machine" type="text" placeholder="Machine name or code" value="LC-4800">
+          </div>
+          <div class="form-field">
+            <label for="version">Version</label>
+            <input id="version" type="text" placeholder="v1.0" value="v2.3">
+          </div>
+          <div class="form-field">
+            <label for="owner">Process owner</label>
+            <input id="owner" type="text" placeholder="Lead designer" value="Design Ops">
+          </div>
+          <div class="form-field">
+            <label for="revision">Revision date</label>
+            <input id="revision" type="date">
+          </div>
+          <div class="form-field">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="Draft">Draft</option>
+              <option value="Pilot">Pilot</option>
+              <option value="Approved" selected>Approved</option>
+            </select>
+          </div>
+        </div>
+        <div class="split">
+          <div class="form-field">
+            <label for="supporting">Where to publish</label>
+            <input id="supporting" type="text" placeholder="SharePoint link, Confluence space, etc." value="/knowledge/laser-cutter/maintenance">
+          </div>
+          <div class="form-field">
+            <label for="notes">Global notes</label>
+            <textarea id="notes" placeholder="Risks, escalation path, what changed in this version."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-heading">
+          <h2>Live preview</h2>
+          <span class="inline-pill" id="statusPill">Status: Approved</span>
+        </div>
+        <div class="preview-card" id="previewMeta"></div>
+        <div class="preview-card">
+          <div class="panel-heading">
+            <h2>Structure</h2>
+            <span class="inline-pill">Standardized</span>
+          </div>
+          <div class="section-list" id="structureList"></div>
+        </div>
+        <div class="preview-card">
+          <div class="panel-heading">
+            <h2>Steps with imagery</h2>
+            <span class="inline-pill">Image + text locked</span>
+          </div>
+          <div class="step-list" id="stepList"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Standard sections</h2>
+          <div class="status-dot" aria-hidden="true"></div>
+        </div>
+        <div class="section-grid">
+          <label class="section-card">
+            <input type="checkbox" data-section="safety" checked>
+            <strong>Safety & PPE</strong>
+            <p>Include PPE requirements and lockout procedures with supporting images.</p>
+          </label>
+          <label class="section-card">
+            <input type="checkbox" data-section="materials" checked>
+            <strong>Tools & materials</strong>
+            <p>Reference consumables, part numbers, and calibrated tools.</p>
+          </label>
+          <label class="section-card">
+            <input type="checkbox" data-section="procedure" checked>
+            <strong>Procedure steps</strong>
+            <p>Ordered list of steps paired with photos or diagrams.</p>
+          </label>
+          <label class="section-card">
+            <input type="checkbox" data-section="qa" checked>
+            <strong>Quality gates</strong>
+            <p>Inspection points, acceptance criteria, and sign-off roles.</p>
+          </label>
+          <label class="section-card">
+            <input type="checkbox" data-section="troubleshooting" checked>
+            <strong>Troubleshooting</strong>
+            <p>Common failure modes with images of symptoms and fixes.</p>
+          </label>
+          <label class="section-card">
+            <input type="checkbox" data-section="handover" checked>
+            <strong>Handover & training</strong>
+            <p>Who trains whom, refresher cadence, and escalation paths.</p>
+          </label>
+        </div>
+        <div class="callout" style="margin-top:12px;">
+          Set the sections that every machine manual should carry. Each is mirrored in the preview and export so designers stay within the same blueprint.
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Steps + imagery</h2>
+          <div class="status-dot" aria-hidden="true"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="stepTitle">Step title</label>
+            <input id="stepTitle" type="text" placeholder="e.g. Inspect optic window">
+          </div>
+          <div class="form-field">
+            <label for="stepDuration">Duration (mins)</label>
+            <input id="stepDuration" type="number" min="1" step="1" placeholder="5">
+          </div>
+          <div class="form-field">
+            <label for="stepHighlights">Key checks (one per line)</label>
+            <textarea id="stepHighlights" placeholder="Clean debris around vents\nConfirm coolant flow"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="stepDetails">Narrative</label>
+            <textarea id="stepDetails" placeholder="Describe how to perform the step and what success looks like."></textarea>
+          </div>
+          <div class="form-field">
+            <label for="stepImage">Image</label>
+            <label class="file-label" for="stepImage">Attach photo/diagram</label>
+            <input id="stepImage" type="file" accept="image/*" style="display:none;">
+            <p class="helper">Images stay bound to the step and appear in the preview/export.</p>
+          </div>
+        </div>
+        <div class="button-row">
+          <button id="addStep" type="button">Add step</button>
+          <button id="seedStep" type="button" class="secondary">Add template example</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Export & handoff</h2>
+          <span class="inline-pill">Shareable</span>
+        </div>
+        <div class="split">
+          <div>
+            <p class="helper">Download a JSON payload that carries the full structure, steps, images (as data URLs), and meta ready for a CMS.</p>
+            <button id="exportJson" type="button">Download JSON</button>
+          </div>
+          <div>
+            <p class="helper">Copy a ready-to-paste outline for tickets or chat threads so collaborators follow the same frame.</p>
+            <button id="copyOutline" type="button" class="secondary">Copy outline</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
